@@ -1,0 +1,57 @@
+<div class="reports-page">
+
+  <h2>Reports</h2>
+  <p class="subtitle">User management reports</p>
+
+  <div class="report-cards">
+
+    <div class="report-card">
+      <h4>Total Users</h4>
+      <h2>{{ totalUsers }}</h2>
+    </div>
+
+    <div class="report-card">
+      <h4>Active Users</h4>
+      <h2>{{ activeUsers }}</h2>
+    </div>
+
+    <div class="report-card">
+      <h4>Inactive Users</h4>
+      <h2>{{ inactiveUsers }}</h2>
+    </div>
+
+  </div>
+
+  <div class="report-table">
+
+    <h3>User Report</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let user of users">
+
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.status }}</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

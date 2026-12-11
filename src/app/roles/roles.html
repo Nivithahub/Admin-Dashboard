@@ -1,0 +1,117 @@
+<div class="roles-page">
+
+  <div class="page-header">
+
+    <div>
+      <h2>Role Management</h2>
+      <p>Manage user roles and permissions</p>
+    </div>
+
+    <button
+      class="add-button"
+      (click)="openForm()">
+      + Add Role
+    </button>
+
+  </div>
+
+
+  <!-- Add / Edit Role Form -->
+
+  <div class="role-form" *ngIf="showForm">
+
+    <h3>
+      {{ editingRole ? 'Edit Role' : 'Add Role' }}
+    </h3>
+
+    <input
+      type="text"
+      placeholder="Role name"
+      [(ngModel)]="role.name"
+    >
+
+    <input
+      type="text"
+      placeholder="Description"
+      [(ngModel)]="role.description"
+    >
+
+    <div class="form-buttons">
+
+      <button
+        class="save-button"
+        *ngIf="!editingRole"
+        (click)="addRole()">
+        Save
+      </button>
+
+      <button
+        class="save-button"
+        *ngIf="editingRole"
+        (click)="updateRole()">
+        Update
+      </button>
+
+      <button
+        class="cancel-button"
+        (click)="closeForm()">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Role Table -->
+
+  <div class="role-table">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Role</th>
+          <th>Description</th>
+          <th>Users</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let role of roles">
+
+          <td>{{ role.name }}</td>
+
+          <td>{{ role.description }}</td>
+
+          <td>{{ getUserCount(role.name) }}</td>
+
+          <td>
+
+            <button
+              class="edit"
+              (click)="editRole(role)">
+              Edit
+            </button>
+
+            <button
+              class="delete"
+              (click)="deleteRole(role)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

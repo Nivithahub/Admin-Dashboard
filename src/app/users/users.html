@@ -1,0 +1,141 @@
+<div class="users-page">
+
+  <div class="page-header">
+    <div>
+      <h2>User Management</h2>
+      <p>Manage your users</p>
+    </div>
+
+    <button class="add-button"(click)="openForm()">
+      + Add User
+    </button>
+  </div>
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Search user..." [(ngModel)]="searchText"
+    >
+<select [(ngModel)]="selectedRole">
+
+  <option value="All">All Roles</option>
+  <option value="Admin">Admin</option>
+  <option value="Manager">Manager</option>
+  <option value="User">User</option>
+
+</select>
+<select [(ngModel)]="selectedStatus">
+
+  <option value="All">All Status</option>
+  <option value="Active">Active</option>
+  <option value="Inactive">Inactive</option>
+
+</select>
+
+
+  </div>
+  <div class="user-form" *ngIf="showForm">
+
+  <h3>{{ editingUser ? 'Edit User' : 'Add User' }}</h3>
+
+  <input
+    type="text"
+    placeholder="Name"
+    [(ngModel)]="user.name"
+  >
+
+  <input
+    type="email"
+    placeholder="Email"
+    [(ngModel)]="user.email"
+  >
+
+  <select [(ngModel)]="user.role">
+    <option
+    *ngFor="let role of roles"
+    [value]="role.name">
+    {{ role.name }}
+  </option>
+  </select>
+
+  <select [(ngModel)]="user.status">
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+
+  <div class="form-buttons">
+
+   <button
+  class="save-button"
+  *ngIf="!editingUser"
+  (click)="addUser()">
+  Save
+</button>
+
+<button
+  class="save-button"
+  *ngIf="editingUser"
+  (click)="updateUser()">
+  Update
+</button>
+
+    <button
+      class="cancel-button"
+      (click)="closeForm()">
+      Cancel
+    </button>
+
+  </div>
+
+</div>
+  <div class="user-table">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tbody>
+
+  <tr *ngFor="let user of filteredUsers">
+
+    <td>{{ user.name }}</td>
+
+    <td>{{ user.email }}</td>
+
+    <td>{{ user.role }}</td>
+
+    <td>
+      <span
+        [class.active]="user.status === 'Active'"
+        [class.inactive]="user.status === 'Inactive'">
+        {{ user.status }}
+      </span>
+    </td>
+
+    <td>
+      <button class="edit"(click)="editUser(user)">Edit</button>
+      <button class="delete" (click)="deleteUser(user)">Delete</button>
+    </td>
+
+  </tr>
+
+
+        
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

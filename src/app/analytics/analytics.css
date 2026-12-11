@@ -1,0 +1,109 @@
+.analytics-page {
+  padding: 30px;
+}
+
+.analytics-page h2 {
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.analytics-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-card h4 {
+  color: #666;
+  margin: 0 0 10px;
+}
+
+.analytics-card h2 {
+  margin: 0 0 10px;
+}
+
+.analytics-card p {
+  color: #777;
+  margin: 0;
+}
+
+.analytics-section {
+  background-color: white;
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-section h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.role-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 50px;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.bar {
+  height: 12px;
+  background-color: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-bar {
+  width: 15%;
+  height: 100%;
+  background-color: #2563eb;
+}
+
+.manager-bar {
+  width: 25%;
+  height: 100%;
+  background-color: #2563eb;
+}
+
+.user-bar {
+  width: 60%;
+  height: 100%;
+  background-color: #2563eb;
+}
+@media (max-width: 768px) {
+
+  .analytics-page {
+    padding: 20px;
+  }
+
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .role-row {
+    grid-template-columns: 80px 1fr 40px;
+    gap: 10px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .analytics-cards {
+    grid-template-columns: 1fr;
+  }
+
+}

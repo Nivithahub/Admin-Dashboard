@@ -1,0 +1,110 @@
+<div class="dashboard">
+
+  <h2>Dashboard Overview</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <div>
+        <h4>Total Users</h4>
+        <h2>{{ totalUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🟢</div>
+      <div>
+        <h4>Active Users</h4>
+        <h2>{{ activeUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🛒</div>
+      <div>
+        <h4>Orders</h4>
+        <h2>560</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <div>
+        <h4>Revenue</h4>
+        <h2>₹1,25,000</h2>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<div class="recent-users">
+
+  <div class="table-header">
+    <h3>Recent Users</h3>
+
+    <button>View All</button>
+  </div>
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Search user..."
+      [(ngModel)]="searchText"
+    >
+
+   <select [(ngModel)]="selectedRole">
+
+  <option value="All">All Roles</option>
+
+  <option
+    *ngFor="let role of roles"
+    [value]="role.name">
+
+    {{ role.name }}
+
+  </option>
+
+</select>
+
+  </div>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let user of filteredUsers">
+
+        <td>{{ user.name }}</td>
+
+        <td>{{ user.email }}</td>
+
+        <td>{{ user.role }}</td>
+
+        <td>
+          <span
+            [class.active-status]="user.status === 'Active'"
+            [class.inactive-status]="user.status === 'Inactive'"
+          >
+            {{ user.status }}
+          </span>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

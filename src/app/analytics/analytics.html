@@ -1,0 +1,70 @@
+<div class="analytics-page">
+
+  <h2>Analytics</h2>
+  <p class="subtitle">Overview of your application data</p>
+
+  <div class="analytics-cards">
+
+    <div class="analytics-card">
+      <h4>Total Users</h4>
+      <h2>{{ totalUsers }}</h2>
+      <p>All registered users</p>
+    </div>
+
+    <div class="analytics-card">
+      <h4>Active Users</h4>
+      <h2>{{ activeUsers }}</h2>
+      <p>Currently active</p>
+    </div>
+
+    <div class="analytics-card">
+      <h4>Inactive Users</h4>
+      <h2>{{ inactiveUsers }}</h2>
+      <p>Currently inactive</p>
+    </div>
+
+    <div class="analytics-card">
+      <h4>New Users</h4>
+      <h2>125</h2>
+      <p>This month</p>
+    </div>
+
+  </div>
+
+  <div class="analytics-section">
+
+    <h3>Users by Role</h3>
+
+    <div class="role-row">
+      <span>Admin</span>
+      <div class="bar">
+        <div class="admin-bar"
+          [style.width.%]="totalUsers ? (adminUsers / totalUsers) * 100 : 0">
+        </div>
+      </div>
+      <span>{{ adminUsers }}</span>
+    </div>
+
+    <div class="role-row">
+      <span>Manager</span>
+      <div class="bar">
+        <div class="manager-bar" 
+         [style.width.%]="totalUsers ? (managerUsers / totalUsers) * 100 : 0">
+        </div>
+      </div>
+      <span>{{ managerUsers }}</span>
+    </div>
+
+    <div class="role-row">
+      <span>User</span>
+      <div class="bar">
+        <div class="user-bar"[style.width.%]="totalUsers ? (normalUsers / totalUsers) * 100 : 0">
+
+        </div>
+      </div>
+      <span>{{ normalUsers }}</span>
+    </div>
+
+  </div>
+
+</div>
